@@ -572,6 +572,75 @@
     document.getElementById('celebration-modal').classList.remove('show');
   });
 
+  // Sync Progress Modal Logic
+  function encodeState(obj) {
+    const json = JSON.stringify(obj);
+    return 'CIAO-' + btoa(unescape(encodeURIComponent(json)));
+  }
+
+  function decodeState(code) {
+    const clean = code.trim();
+    if (!clean.startsWith('CIAO-')) throw new Error('Invalid prefix');
+    const json = decodeURIComponent(escape(atob(clean.slice(5))));
+    const parsed = JSON.parse(json);
+    if (typeof parsed.xp !== 'number' || !Array.isArray(parsed.completedLevels)) {
+      throw new Error('Invalid payload');
+    }
+    return parsed;
+  }
+
+  document.getElementById('btn-sync').addEventListener('click', () => {
+    document.getElementById('sync-export-code').value = encodeState(state);
+    document.getElementById('sync-import-code').value = '';
+    document.getElementById('sync-msg').textContent = '';
+    document.getElementById('sync-modal').classList.add('show');
+  });
+
+  document.getElementById('btn-close-sync').addEventListener('click', () => {
+    document.getElementById('sync-modal').classList.remove('show');
+  });
+
+  document.getElementById('btn-copy-sync').addEventListener('click', async () => {
+    const code = document.getElementById('sync-export-code').value;
+    const btn = document.getElementById('btn-copy-sync');
+    try {
+      await navigator.clipboard.writeText(code);
+      btn.textContent = '✅ 已复制！快去另一台设备粘贴吧';
+    } catch (e) {
+      document.getElementById('sync-export-code').select();
+      document.execCommand('copy');
+      btn.textContent = '✅ 已复制！';
+    }
+    setTimeout(() => { btn.textContent = '📋 一键复制进度码'; }, 2200);
+  });
+
+  document.getElementById('btn-apply-sync').addEventListener('click', () => {
+    const raw = document.getElementById('sync-import-code').value;
+    const msgEl = document.getElementById('sync-msg');
+    try {
+      const restored = decodeState(raw);
+      state = {
+        xp: restored.xp || 0,
+        streak: restored.streak || 0,
+        completedLevels: restored.completedLevels || [],
+        notebookChecks: restored.notebookChecks || {}
+      };
+      saveState();
+      renderMap();
+      if (currentLevel) renderStep(currentStep);
+      msgEl.style.color = 'var(--green)';
+      msgEl.textContent = '🎉 进度恢复成功！你的战绩已经同步过来啦！';
+      window.fireMiniConfetti();
+      setMascot('💾 跨设备进度同步成功！欢迎回来继续冒险！🇮🇹✨');
+      setTimeout(() => {
+        document.getElementById('sync-modal').classList.remove('show');
+      }, 1200);
+    } catch (e) {
+      msgEl.style.color = '#C0392B';
+      msgEl.textContent = '❌ 进度码格式不对哦，请检查有没有完整复制 CIAO-... 开头的代码！';
+    }
+  });
+
   // Init
   updateHeaderStats();
   renderMap();

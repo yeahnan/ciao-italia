@@ -29,6 +29,7 @@
           <span>🔥</span>
           <span id="streak-count">0</span>
         </div>
+        <button class="btn-sync" id="btn-sync" title="备份或跨设备同步进度">💾</button>
         <button class="btn-celebrate" id="btn-firework" title="放个烟花鼓励自己！">🎆</button>
       </div>
     </div>
@@ -134,6 +135,30 @@
         <button class="btn-primary" id="modal-btn-next">继续下一站 🚀</button>
         <button class="btn-secondary" id="modal-btn-close">留在本关复习</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Sync Progress Modal -->
+  <div class="modal-overlay" id="sync-modal">
+    <div class="modal-card" style="text-align:left;">
+      <div style="text-align:center;font-size:38px;margin-bottom:6px;">💾✨</div>
+      <h2 style="text-align:center;font-size:20px;margin-bottom:6px;">跨设备同步进度</h2>
+      <p style="text-align:center;font-size:13px;margin-bottom:16px;">在手机、iPad 和电脑之间一秒同步你的经验值、通关记录和笔记勾选项！</p>
+
+      <div class="sync-section">
+        <label class="sync-label">📤 当前设备进度码（复制发给另一台设备）</label>
+        <textarea class="sync-textarea" id="sync-export-code" readonly rows="3"></textarea>
+        <button class="btn-primary" id="btn-copy-sync" style="width:100%;margin-top:8px;padding:10px;">📋 一键复制进度码</button>
+      </div>
+
+      <div class="sync-section" style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--border);">
+        <label class="sync-label">📥 粘贴另一台设备的进度码</label>
+        <textarea class="sync-textarea" id="sync-import-code" placeholder="把 CIAO-... 粘贴到这里" rows="2"></textarea>
+        <div id="sync-msg" style="font-size:12px;margin-top:6px;min-height:18px;font-weight:700;"></div>
+        <button class="btn-secondary" id="btn-apply-sync" style="width:100%;margin-top:6px;">✨ 立即恢复进度</button>
+      </div>
+
+      <button class="btn-secondary" id="btn-close-sync" style="width:100%;margin-top:12px;border-color:transparent;color:var(--text-muted);">关闭</button>
     </div>
   </div>
 

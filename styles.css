@@ -136,6 +136,43 @@ body {
   transform: scale(0.9);
 }
 
+.btn-sync {
+  border: 1px solid #D6E9FF;
+  background: #EDF5FF;
+  color: var(--secondary);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 17px;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.btn-sync:active {
+  transform: scale(0.9);
+}
+
+.sync-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.sync-textarea {
+  width: 100%;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  resize: none;
+  background: #FFFDF9;
+  color: var(--text);
+  word-break: break-all;
+}
+
 .global-progress-wrap {
   max-width: 920px;
   margin: 10px auto 0;
