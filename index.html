@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>🇮🇹 Ciao Italia! 新视线意大利语私教冒险营</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="fireworks-canvas"></canvas>
+
+  <!-- Top Navigation & Progress Bar -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand" id="btn-home" title="返回冒险地图">
+        <span class="brand-flag">🇮🇹</span>
+        <div>
+          <h1 class="brand-title">Ciao Italia!</h1>
+          <p class="brand-sub">新视线 1 · 0→20% 扫盲冒险营</p>
+        </div>
+      </div>
+
+      <div class="header-stats">
+        <div class="stat-pill xp-pill" title="累计经验值">
+          <span>⭐</span>
+          <span id="xp-count">0</span> XP
+        </div>
+        <div class="stat-pill streak-pill" title="当前连对">
+          <span>🔥</span>
+          <span id="streak-count">0</span>
+        </div>
+        <button class="btn-celebrate" id="btn-firework" title="放个烟花鼓励自己！">🎆</button>
+      </div>
+    </div>
+
+    <div class="global-progress-wrap">
+      <div class="global-progress-label">
+        <span>🗺️ 0 → 20% 骨架搭建进度</span>
+        <span id="progress-percent">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="global-progress-fill" style="width: 0%"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Encouraging Mascot Banner -->
+  <section class="mascot-bar" id="mascot-bar">
+    <div class="mascot-avatar">🧑‍🏫</div>
+    <div class="mascot-bubble">
+      <div class="mascot-name">意语私教 Marco ✨</div>
+      <div class="mascot-text" id="mascot-text">Benvenuto! 欢迎来到你的意大利语冒险营！今天不背黑盒单词，我们一点一点把底层逻辑彻底搞懂！💪🇮🇹</div>
+    </div>
+  </section>
+
+  <!-- Main Container -->
+  <main class="main-container">
+    <!-- VIEW 1: Adventure Map -->
+    <div id="map-view" class="view active">
+      <div class="map-hero">
+        <div class="map-hero-badge">🚀 跳过纯语音 · 直击核心语法骨架</div>
+        <h2>选择你的下一站冒险 🗺️✨</h2>
+        <p>每一关包含：黑板讲逻辑 → 搭配拼装 → 视频与逐词拉片 → 逻辑闯关 → ✍️ 纸质笔记抄写</p>
+        <div class="map-controls">
+          <label class="toggle-label">
+            <input type="checkbox" id="free-explore-toggle" checked />
+            <span>🔓 自由探索模式（可任意跳关查看）</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="adventure-path" id="adventure-path">
+        <!-- Rendered by app.js -->
+      </div>
+    </div>
+
+    <!-- VIEW 2: Level Workspace -->
+    <div id="level-view" class="view">
+      <div class="level-topbar">
+        <button class="btn-back" id="btn-back-map">← 返回地图</button>
+        <div class="level-meta">
+          <span class="level-badge" id="level-badge">第 1 关</span>
+          <span class="level-book-ref" id="level-book-ref">导入单元 B · 原版 p. 7–8</span>
+        </div>
+      </div>
+
+      <div class="level-header-card" id="level-header-card">
+        <!-- Rendered by app.js -->
+      </div>
+
+      <!-- 6-Step Tabs -->
+      <nav class="step-tabs" id="step-tabs">
+        <button class="step-tab active" data-step="0">
+          <span class="tab-emoji">🧑‍🏫</span>
+          <span class="tab-label">1. 黑板逻辑</span>
+        </button>
+        <button class="step-tab" data-step="1">
+          <span class="tab-emoji">🧠</span>
+          <span class="tab-label">2. 记忆加固</span>
+        </button>
+        <button class="step-tab" data-step="2">
+          <span class="tab-emoji">🧩</span>
+          <span class="tab-label">3. 搭配拼装</span>
+        </button>
+        <button class="step-tab" data-step="3">
+          <span class="tab-emoji">🎬</span>
+          <span class="tab-label">4. 视频拉片</span>
+        </button>
+        <button class="step-tab" data-step="4">
+          <span class="tab-emoji">⚔️</span>
+          <span class="tab-label">5. 逻辑闯关</span>
+        </button>
+        <button class="step-tab" data-step="5">
+          <span class="tab-emoji">✍️</span>
+          <span class="tab-label">6. 笔记清单</span>
+        </button>
+      </nav>
+
+      <!-- Step Content Area -->
+      <div class="step-content" id="step-content">
+        <!-- Rendered by app.js -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Celebration Modal -->
+  <div class="modal-overlay" id="celebration-modal">
+    <div class="modal-card">
+      <div class="modal-emoji" id="modal-emoji">🎉🏆🎆</div>
+      <h2 id="modal-title">Bravissimo! 通关成功！</h2>
+      <p id="modal-message">你已经彻底掌握了这一关的底层逻辑！</p>
+      <div class="modal-rewards" id="modal-rewards"></div>
+      <div class="modal-actions">
+        <button class="btn-primary" id="modal-btn-next">继续下一站 🚀</button>
+        <button class="btn-secondary" id="modal-btn-close">留在本关复习</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="fireworks.js"></script>
+  <script src="data.js"></script>
+  <script src="memory_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
